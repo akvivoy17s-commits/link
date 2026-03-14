@@ -18,6 +18,58 @@
        <h1 style="text-align:center;">Tanime links</h1>
        <br>
        <hr>
+       <title>Scroll to H2</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        input {
+            padding: 6px;
+            width: 200px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 80px;
+        }
+
+        .highlight {
+            background-color: rgba(66, 38, 169, 0);
+        }
+    </style>
+    <body>
+
+<input type="text" id="search" placeholder="Find heading..." onkeyup="findH2()">
+
+<script>
+function findH2() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let headings = document.getElementsByTagName("h2");
+    let found = false;
+
+    // Remove old highlights
+    for (let h of headings) {
+        h.classList.remove("highlight");
+    }
+
+    for (let h of headings) {
+        let text = h.innerText.toLowerCase();
+        if (!found && text.includes(input) && input !== "") {
+            h.classList.add("highlight");
+
+            // Scroll to matched h2
+            h.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            found = true; // scroll only to first match
+        }
+    }
+}
+</script>
+
     </head>
     <body style="background-color:aliceblue; color:white;">
        <form action="https://drive.google.com/drive/folders/1YqGDGHnzX9YVV8kBNjuBu0-YBt34Xxbg?sort=13&direction=a">
